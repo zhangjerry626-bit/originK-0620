@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>我和我的车 · 合照生成器</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="head">
+      <h1>我和我的车 🚗</h1>
+      <p class="sub">上传你的照片和爱车照片，AI 帮你合成一张专业合照</p>
+      <span class="badge" id="providerBadge">生图服务: …</span>
+    </header>
+
+    <section class="uploads">
+      <label class="drop" id="dropPerson">
+        <input type="file" accept="image/*" id="personInput" hidden />
+        <div class="drop-inner" id="personInner">
+          <span class="drop-icon">🧍</span>
+          <span class="drop-text">上传<strong>人物</strong>照片</span>
+          <span class="drop-hint">点击或拖拽图片到此</span>
+        </div>
+      </label>
+
+      <label class="drop" id="dropCar">
+        <input type="file" accept="image/*" id="carInput" hidden />
+        <div class="drop-inner" id="carInner">
+          <span class="drop-icon">🚘</span>
+          <span class="drop-text">上传<strong>车辆</strong>照片</span>
+          <span class="drop-hint">点击或拖拽图片到此</span>
+        </div>
+      </label>
+    </section>
+
+    <section class="controls">
+      <label class="field">
+        <span>场景 / 风格描述（可选）</span>
+        <textarea id="prompt" rows="2"
+          placeholder="例如：黄昏的海边公路，电影感，暖色调，人物倚靠在车门旁"></textarea>
+      </label>
+      <div class="presets" id="presets">
+        <button type="button" data-p="城市夜景，霓虹灯光，赛博朋克风格">城市夜景</button>
+        <button type="button" data-p="黄昏海边公路，电影感暖色调">海边公路</button>
+        <button type="button" data-p="雪山脚下的户外停车场，自然光，清新通透">雪山户外</button>
+        <button type="button" data-p="高级展厅，纯色背景，专业棚拍布光">展厅棚拍</button>
+      </div>
+      <button class="generate" id="generateBtn" disabled>生成合照</button>
+    </section>
+
+    <section class="result" id="result" hidden>
+      <div class="result-head">
+        <h2>生成结果</h2>
+        <a class="download" id="downloadBtn" download="me-and-my-car.png">下载</a>
+      </div>
+      <div class="result-img" id="resultImg"></div>
+    </section>
+
+    <div class="toast" id="toast" hidden></div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

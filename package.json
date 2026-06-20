@@ -1,0 +1,17 @@
+{
+  "name": "me-and-my-car",
+  "version": "0.1.0",
+  "private": true,
+  "description": "把自己的照片和爱车照片用图像生成的方式合成一张合照的网页工具",
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
